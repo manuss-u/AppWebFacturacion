@@ -1,0 +1,24 @@
+@model Cliente
+@{
+    ViewData["Title"] = "Borrar cliente";
+}
+
+<h2>Borrar cliente</h2>
+
+<div class="alert alert-warning">
+    ¿Está seguro de que desea borrar este cliente?
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p><strong>Nombre:</strong> @Model.Nombre</p>
+        <p><strong>Documento:</strong> @Model.Documento</p>
+        <p><strong>Correo:</strong> @Model.Correo</p>
+
+        <form asp-action="Borrar" method="post">
+            <input type="hidden" asp-for="IdCliente" />
+            <button type="submit" class="btn btn-danger">Sí, borrar</button>
+            <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+        </form>
+    </div>
+</div>

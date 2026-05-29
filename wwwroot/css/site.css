@@ -1,0 +1,11 @@
+body {
+    background-color: #f4f6f8;
+}
+
+.menu-lateral {
+    background-color: #233c4a;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}

@@ -1,0 +1,40 @@
+@model IEnumerable<Producto>
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Administración de productos</h2>
+    <a class="btn btn-primary" asp-action="Nuevo">+ Nuevo</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nombre</td>
+                    <td>@item.Categoria</td>
+                    <td>@item.Precio.ToString("C0")</td>
+                    <td>@item.Cantidad</td>
+                    <td>
+                        <a class="btn btn-info btn-sm" asp-action="Editar" asp-route-id="@item.IdProducto">Editar</a>
+                        <a class="btn btn-danger btn-sm" asp-action="Borrar" asp-route-id="@item.IdProducto">Borrar</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

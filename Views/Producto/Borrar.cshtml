@@ -1,0 +1,25 @@
+@model Producto
+@{
+    ViewData["Title"] = "Borrar producto";
+}
+
+<h2>Borrar producto</h2>
+
+<div class="alert alert-warning">
+    ¿Está seguro de que desea borrar este producto?
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p><strong>Producto:</strong> @Model.Nombre</p>
+        <p><strong>Categoría:</strong> @Model.Categoria</p>
+        <p><strong>Precio:</strong> @Model.Precio.ToString("C0")</p>
+        <p><strong>Cantidad:</strong> @Model.Cantidad</p>
+
+        <form asp-action="Borrar" method="post">
+            <input type="hidden" asp-for="IdProducto" />
+            <button type="submit" class="btn btn-danger">Sí, borrar</button>
+            <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+        </form>
+    </div>
+</div>
